@@ -52,12 +52,6 @@ export function creditAt(time: number): Credit | undefined {
   return current;
 }
 
-/** Frames pulled from the reel (see public/media/stills). */
-export const STILLS = [0.5, 5.5, 9, 19.5, 27, 34.5, 42.5, 46, 50.5, 53, 58.5, 60, 64, 70, 72.5, 78].map((t, i) => ({
-  t,
-  src: media(`stills/f${String(i + 1).padStart(2, "0")}.jpg`),
-}));
-
 export function youtubeId(url: string) {
   const u = new URL(url);
   return u.searchParams.get("v") ?? u.pathname.replace("/", "");

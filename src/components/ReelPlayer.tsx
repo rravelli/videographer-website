@@ -74,6 +74,20 @@ function Player({ t, x, y, onClose }: { t: number; x: number; y: number; onClose
     else v.pause();
   }, []);
 
+  const [fullscreen, setFullscreen] = useState(false);
+  useEffect(() => {
+    const on = () => setFullscreen(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", on);
+    return () => {
+      document.removeEventListener("fullscreenchange", on);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, []);
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else shell.current?.requestFullscreen?.()?.catch(() => {});
+  }, []);
+
   const seek = useCallback((s: number) => {
     const v = video.current;
     if (v) v.currentTime = Math.min(Math.max(0, s), v.duration || s);
@@ -89,11 +103,11 @@ function Player({ t, x, y, onClose }: { t: number; x: number; y: number; onClose
       } else if (e.key === "ArrowRight") seek((video.current?.currentTime ?? 0) + 5);
       else if (e.key === "ArrowLeft") seek((video.current?.currentTime ?? 0) - 5);
       else if (e.key === "m") setMuted((m) => !m);
-      else if (e.key === "f") shell.current?.requestFullscreen?.();
+      else if (e.key === "f") toggleFullscreen();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, toggle, seek, wake]);
+  }, [onClose, toggle, seek, wake, toggleFullscreen]);
 
   useEffect(() => {
     if (video.current) video.current.muted = muted;
@@ -193,19 +207,46 @@ function Player({ t, x, y, onClose }: { t: number; x: number; y: number; onClose
             <button onClick={toggle} className="hover:text-rec" aria-label={playing ? "Pause" : "Lecture"}>
               {playing ? "❚❚ Pause" : "▶ Lecture"}
             </button>
-            <button onClick={() => setMuted((m) => !m)} className="hover:text-rec">
-              {muted ? "Son off" : "Son on"}
+            <button
+              onClick={() => setMuted((m) => !m)}
+              className="-m-2 p-2 hover:text-rec"
+              aria-label={muted ? "Activer le son" : "Couper le son"}
+              title={muted ? "Activer le son (M)" : "Couper le son (M)"}
+            >
+              <Icon d={muted ? ICON.muted : ICON.sound} />
             </button>
           </div>
           <div className="tabular-nums">
             <span className="text-bone">{timecode(time)}</span>
             <span className="text-bone/40"> / {timecode(duration)}</span>
           </div>
-          <button onClick={() => shell.current?.requestFullscreen?.()} className="hidden hover:text-rec sm:block">
-            Plein écran
+          <button
+            onClick={toggleFullscreen}
+            className="-m-2 hidden p-2 hover:text-rec sm:block"
+            aria-label={fullscreen ? "Quitter le plein écran" : "Plein écran"}
+            title={fullscreen ? "Quitter le plein écran (F)" : "Plein écran (F)"}
+          >
+            <Icon d={fullscreen ? ICON.exitFullscreen : ICON.fullscreen} />
           </button>
         </div>
       </motion.div>
     </motion.div>
+  );
+}
+
+const ICON = {
+  sound: ["M11 5 6 9H3v6h3l5 4V5z", "M15.5 8.5a5 5 0 0 1 0 7", "M18.5 5.5a9 9 0 0 1 0 13"],
+  muted: ["M11 5 6 9H3v6h3l5 4V5z", "m22 9-6 6", "m16 9 6 6"],
+  fullscreen: ["M4 9V4h5", "M20 9V4h-5", "M4 15v5h5", "M20 15v5h-5"],
+  exitFullscreen: ["M9 4v5H4", "M15 4v5h5", "M9 20v-5H4", "M15 20v-5h5"],
+};
+
+function Icon({ d }: { d: string[] }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {d.map((p) => (
+        <path key={p} d={p} />
+      ))}
+    </svg>
   );
 }

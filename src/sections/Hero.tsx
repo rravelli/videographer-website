@@ -83,18 +83,23 @@ export function Hero({ ready }: { ready: boolean }) {
               onClick={(e) => open({ x: e.clientX, y: e.clientY })}
               data-cursor="Play"
               aria-label="Lire le showreel"
-              className="group relative grid h-28 w-28 place-items-center md:h-36 md:w-36"
+              className="group flex flex-col items-center gap-3"
             >
-              <motion.span
-                className="absolute inset-0 rounded-full border border-rec"
-                animate={{ scale: [0.7, 1.15], opacity: [0.9, 0] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
-              />
-              <span className="absolute inset-0 rounded-full border border-bone/30 transition-colors duration-500 group-hover:border-bone/70" />
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-rec text-ink transition-transform duration-500 group-hover:scale-125 md:h-20 md:w-20">
-                <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-current">
-                  <path d="M6 4l14 8-14 8z" />
-                </svg>
+              <span className="relative grid h-28 w-28 place-items-center md:h-36 md:w-36">
+                <motion.span
+                  className="absolute inset-0 rounded-full border border-rec"
+                  animate={{ scale: [0.7, 1.15], opacity: [0.9, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
+                />
+                <span className="absolute inset-0 rounded-full border border-bone/30 transition-colors duration-500 group-hover:border-bone/70" />
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-rec text-ink transition-transform duration-500 group-hover:scale-125 md:h-20 md:w-20">
+                  <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-current">
+                    <path d="M6 4l14 8-14 8z" />
+                  </svg>
+                </span>
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-bone transition-colors group-hover:text-rec md:text-xs">
+                Voir le showreel
               </span>
             </motion.button>
           </Magnetic>
@@ -151,10 +156,7 @@ function Viewfinder({ ready }: { ready: boolean }) {
 function ScrollCue({ ready, fade }: { ready: boolean; fade: MotionValue<number> }) {
   const lenis = useLenis();
   return (
-    <motion.div
-      style={{ opacity: fade }}
-      className="absolute inset-x-0 bottom-6 z-20 flex justify-center md:bottom-10"
-    >
+    <motion.div style={{ opacity: fade }} className="absolute inset-x-0 bottom-6 z-20 flex justify-center md:bottom-10">
       <motion.button
         initial={{ opacity: 0, y: 30 }}
         animate={ready ? { opacity: 1, y: 0 } : {}}

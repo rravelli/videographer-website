@@ -44,6 +44,7 @@ export function Works() {
   useEffect(() => {
     if (playing) lenis?.stop();
     else lenis?.start();
+    document.documentElement.classList.toggle("native-cursor", !!playing);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPlaying(null);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

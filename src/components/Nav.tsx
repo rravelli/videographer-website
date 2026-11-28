@@ -6,7 +6,7 @@ import { scrollToTarget, useLenis } from "./SmoothScroll";
 const LINKS = [
   ["Reel", "#reel"],
   ["Films", "#films"],
-  ["Photogrammes", "#photogrammes"],
+  ["Photos", "#photos"],
   ["Contact", "#contact"],
 ] as const;
 

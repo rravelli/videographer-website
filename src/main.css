@@ -117,6 +117,15 @@ html.lenis body {
   html.has-cursor * {
     cursor: none !important;
   }
+  /* Embedded players (YouTube iframes) swallow mouse events, so the custom cursor would freeze:
+     while one is open, fall back to the system cursor. */
+  html.has-cursor.native-cursor,
+  html.has-cursor.native-cursor * {
+    cursor: revert !important;
+  }
+}
+html.native-cursor .custom-cursor {
+  display: none;
 }
 
 /* Player range input */

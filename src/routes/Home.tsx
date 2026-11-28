@@ -6,8 +6,7 @@ import { Preloader } from "../components/Preloader";
 import { ReelProvider } from "../components/ReelPlayer";
 import { SmoothScroll } from "../components/SmoothScroll";
 import { Contact } from "../sections/Contact";
-import { Credits } from "../sections/Credits";
-import { Frames } from "../sections/Frames";
+import { Photos } from "../sections/Photos";
 import { Hero } from "../sections/Hero";
 import { Manifesto } from "../sections/Manifesto";
 import { ReelSection } from "../sections/ReelSection";
@@ -29,8 +28,7 @@ export default function Home() {
             <ReelSection />
             <Manifesto />
             <Works />
-            <Frames />
-            <Credits />
+            <Photos />
             <Contact />
           </main>
           <div aria-hidden className="grain" />

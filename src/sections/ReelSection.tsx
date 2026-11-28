@@ -1,7 +1,7 @@
 import { motion, useInView, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useReel } from "../components/ReelPlayer";
-import { CREDITS, REEL, timecode } from "../data/site";
+import { REEL, timecode } from "../data/site";
 
 /** The reel opens up from a small frame to the full screen as you scroll. */
 export function ReelSection() {
@@ -93,7 +93,9 @@ export function ReelSection() {
           style={{ opacity: wordsOpacity }}
           className="pointer-events-none absolute inset-x-0 bottom-[11vh] text-center md:bottom-[16vh] font-mono text-[11px] uppercase tracking-[0.3em] text-bone/60"
         >
-          1′22″ — {CREDITS.length} projets
+          <span className="block sm:inline">Captations · Clips</span>
+          <span className="hidden sm:inline"> · </span>
+          <span className="block sm:inline">Courts-métrages · Reportages</span>
         </motion.div>
 
         {/* HUD once full screen */}
