@@ -57,7 +57,7 @@ public/media/          # web-encoded showreel, hero loop, poster and stills
 The site plays web-encoded copies, not the master file. After putting a new master in place, regenerate the media with [ffmpeg](https://ffmpeg.org):
 
 ```bash
-IN="path/to/showreel-master.mp4"
+IN="masters/Showreel 2025 - Julie Ravelli.mp4"
 
 # Main reel (~20 MB for 80 s at 1080p)
 ffmpeg -i "$IN" -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
@@ -69,7 +69,7 @@ ffmpeg -ss 4.5 -i "$IN" -frames:v 1 -vf scale=1600:-2 -q:v 4 public/media/poster
 
 The hero loop (`hero-loop.mp4`) and the stills (`stills/fNN.jpg`) are short extracts. They are cropped to remove the credits burned into the bottom of the reel. The timestamps of the stills are listed in `STILLS` in `src/data/site.ts`. Update `CREDITS` too if the projects in the reel change.
 
-> **Keep large masters out of git.** GitHub rejects files over 100 MB, and anything in `public/` is copied into the deployed site. Store masters outside `public/` (the 2025 master is git-ignored).
+> **Keep large masters out of git.** GitHub rejects files over 100 MB, and anything in `public/` is copied into the deployed site. Put masters in `masters/` at the project root: that folder is git-ignored and not deployed.
 
 ## Deployment
 
