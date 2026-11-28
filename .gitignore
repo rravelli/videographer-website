@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 .codegpt
+# Raw showreel master (>100 MB, over GitHub limit). Web version lives in public/media/.
+public/videos/Showreel 2025 - Julie Ravelli.mp4

@@ -1,44 +1,41 @@
-import "./Home.css";
-import "./HeadBand.css";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faInstagram, faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { Filmography } from "../components/Filmography";
-import { ShowReel } from "../components/ShowReel";
-import { About } from "../components/About";
-import { Header } from "../components/Header";
+import { MotionConfig } from "motion/react";
+import { useCallback, useState } from "react";
+import { Cursor } from "../components/Cursor";
+import { Nav } from "../components/Nav";
+import { Preloader } from "../components/Preloader";
+import { ReelProvider } from "../components/ReelPlayer";
+import { SmoothScroll } from "../components/SmoothScroll";
+import { Contact } from "../sections/Contact";
+import { Credits } from "../sections/Credits";
+import { Frames } from "../sections/Frames";
+import { Hero } from "../sections/Hero";
+import { Manifesto } from "../sections/Manifesto";
+import { ReelSection } from "../sections/ReelSection";
+import { Works } from "../sections/Works";
 
-export function Home() {
+export default function Home() {
+  const [ready, setReady] = useState(false);
+  const onDone = useCallback(() => setReady(true), []);
+
   return (
-    <>
-      <div
-        style={{
-          position: "fixed",
-          bottom: 0,
-          padding: 10,
-          zIndex: 400,
-          alignItems: "center",
-          display: "flex",
-          justifyContent: "end",
-          left: 0,
-          right: 0,
-          backgroundColor: "rgba(0, 0, 0, 0.69)",
-          gap: 10,
-        }}
-      >
-        <a href="mailto:julie_ravelli@orange.fr">julie_ravelli@orange.fr</a>
-
-        <a href="https://www.instagram.com/julie.rlli/">
-          <FontAwesomeIcon size="2xl" icon={faInstagram} />
-        </a>
-        <a href="https://www.linkedin.com/in/julie-ravelli-3155a72a4/">
-          <FontAwesomeIcon size="2xl" icon={faLinkedin} />
-        </a>
-      </div>
-      <Header />
-      <About />
-      <ShowReel />
-      <Filmography />
-      {/* <section style={{ height: 400 }}></section> */}
-    </>
+    <MotionConfig reducedMotion="user">
+      <SmoothScroll>
+        <ReelProvider>
+          {!ready && <Preloader onDone={onDone} />}
+          <Cursor />
+          <Nav ready={ready} />
+          <main>
+            <Hero ready={ready} />
+            <ReelSection />
+            <Manifesto />
+            <Works />
+            <Frames />
+            <Credits />
+            <Contact />
+          </main>
+          <div aria-hidden className="grain" />
+        </ReelProvider>
+      </SmoothScroll>
+    </MotionConfig>
   );
 }
